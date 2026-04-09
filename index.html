@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Hospital Appointment</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(to right,#e0f7fa,#e3f2fd);
+text-align:center;
+}
+
+h2{
+color:#00796b;
+}
+
+.box{
+background:white;
+width:340px;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+input,select,textarea{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+width:95%;
+padding:12px;
+background:#00796b;
+color:white;
+border:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+.page{
+display:none;
+}
+
+img{
+width:120px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2> Hospital Appointment</h2>
+
+<!-- Home -->
+
+<div class="box" id="home">
+
+<img src="https://cdn-icons-png.flaticon.com/512/4320/4320371.png">
+
+<h3>Welcome</h3>
+
+<button onclick="show('register')">Register</button>
+
+<br><br>
+
+<button onclick="show('login')">Login</button>
+
+</div>
+
+<!-- Register -->
+
+<div class="box page" id="register">
+
+<h3>Register</h3>
+
+<input type="text" id="rname" placeholder="Full Name">
+
+<input type="email" id="remail" placeholder="Email">
+
+<input type="password" id="rpass" placeholder="Password">
+
+<button onclick="register()">Register</button>
+
+<br>
+
+<button onclick="show('home')">Back</button>
+
+</div>
+
+<!-- Login -->
+
+<div class="box page" id="login">
+
+<h3>Login</h3>
+
+<input type="email" id="lemail" placeholder="Email">
+
+<input type="password" id="lpass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="error" style="color:red"></p>
+
+<br>
+
+<button onclick="show('home')">Back</button>
+
+</div>
+
+<!-- Appointment -->
+
+<div class="box page" id="appointment">
+
+<h3>Book Appointment</h3>
+
+<input type="text" id="pname" placeholder="Patient Name">
+
+<input type="number" id="age" placeholder="Age">
+
+<select id="gender">
+<option value="">Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<textarea id="symptoms" placeholder="Symptoms"></textarea>
+
+<select id="doctor">
+<option value="">Select Doctor</option>
+<option>General Doctor</option>
+<option>Dentist</option>
+<option>Cardiologist</option>
+<option>Gynaecologist</option>
+<option>Pediatrician</option>
+<option>Dermatologist</option>
+<option>Orthopedist</option>
+<option>Neurologist</option>
+<option>Oncologist</option>
+<option>Endocrinologist</option>
+<option>Nephrologist</option>
+<option>Pulmonologist</option>
+<option>Psychiatrist</option>
+<option>Surgeon</option>
+<option>Gastroenterologist</option>
+<option>Hepatologist</option>
+<option>Immunologist</option>
+<option>Otolaryngologist</option>
+<option>Ophthalmologist</option>
+</select>
+
+<label>Date</label>
+<input type="date" id="date">
+
+<label>Time</label>
+<input type="time" id="time">
+
+<button onclick="book()">Book Appointment</button>
+
+<div id="msg" style="margin-top:10px;color:green"></div>
+
+<br>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+var savedEmail=""
+var savedPassword=""
+
+function show(page){
+
+document.getElementById("home").style.display="none"
+document.getElementById("register").style.display="none"
+document.getElementById("login").style.display="none"
+document.getElementById("appointment").style.display="none"
+
+document.getElementById(page).style.display="block"
+
+}
+
+function register(){
+
+savedEmail=document.getElementById("remail").value
+savedPassword=document.getElementById("rpass").value
+
+if(savedEmail=="" || savedPassword==""){
+alert("Fill all fields")
+return
+}
+
+alert("Registered Successfully")
+
+show("login")
+
+}
+
+function login(){
+
+var email=document.getElementById("lemail").value
+var password=document.getElementById("lpass").value
+
+if(email==savedEmail && password==savedPassword){
+
+show("appointment")
+
+}
+else{
+
+document.getElementById("error").innerHTML="Incorrect Email or Password"
+
+}
+
+}
+
+function book(){
+
+var id=Math.floor(Math.random()*10000)
+
+var name=document.getElementById("pname").value
+var age=document.getElementById("age").value
+var gender=document.getElementById("gender").value
+var phone=document.getElementById("phone").value
+var symptoms=document.getElementById("symptoms").value
+var doctor=document.getElementById("doctor").value
+var date=document.getElementById("date").value
+var time=document.getElementById("time").value
+
+if(name=="" || age=="" || gender=="" || phone=="" || doctor=="" || date=="" || time==""){
+alert("Fill all details")
+return
+}
+
+document.getElementById("msg").innerHTML=
+
+"✅ Appointment Confirmed <br><br>"+
+"Appointment ID: "+id+"<br>"+
+"Patient: "+name+"<br>"+
+"Age: "+age+"<br>"+
+"Gender: "+gender+"<br>"+
+"Phone: "+phone+"<br>"+
+"Symptoms: "+symptoms+"<br>"+
+"Doctor: "+doctor+"<br>"+
+"Date: "+date+"<br>"+
+"Time: "+time
+
+}
+
+function logout(){
+show("home")
+}
+
+</script>
+
+</body>
+
+</html>
